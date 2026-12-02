@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-03",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      // The notes namespace created in step 2, shared by steps 2 to 4 so the
+      // same account notes show up in each step's server. Each step still
+      // deploys as its own Worker.
+      // Created with: npx wrangler kv namespace create NOTES
+      // Local dev and the tests use a local KV, because this binding is not
+      // marked "remote". The id is only used by the deployed Worker.
+      "id": "c825a209b0424f2385504ffe453eeddc"
+    }
+  ]
+}
