@@ -202,3 +202,9 @@ npm run deploy     # publishes learn-mcp-step-03
 - Steps 2 to 4 share the notes KV namespace on purpose, so the same notes show
   up in each step's server: it is the same client data, not a leak. Each step
   still deploys as its own Worker.
+
+## Reflection
+
+- **What I learned:** I learned that a note can be reached three ways without duplicating data: a tool call, a `note://` resource, or the `summarize_notes` prompt.
+- **What was hard and how I got past it:** The hardest part was the notification: I expected a listener to be notified from another request, and learned that a Worker stream belongs to the request that opened it.
+- **What I will learn next on my own:** Next I will read about Durable Objects, because they are the answer to cross-request state like live notifications.
